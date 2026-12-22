@@ -17,7 +17,7 @@
   --bg:#eceee9; --surface:#fbfaf6; --surface-2:#f1efe7; --ink:#1d2a27; --ink-2:#51615c;
   --line:#d5d8cf; --chip:#e3e7de; --hl:#f3e2c7; --reader-size:18.5px;
   --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
-  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --sans:"Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC",sans-serif;
 }
 @media (prefers-color-scheme:dark){
   :root{ --bg:#0f1715; --surface:#18211e; --surface-2:#1e2a26; --ink:#e9e5d8; --ink-2:#a9b5ae;
@@ -37,12 +37,8 @@ p{margin:0}
 a{color:var(--pine)}
 @media (prefers-color-scheme:dark){ a{color:#7fc4b4} }
 
-/* reading progress hairline */
-#progress-line{position:fixed;top:0;left:0;height:3px;width:0;background:var(--cinnabar);z-index:60}
-
 /* top nav */
-.topnav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topnav{background:var(--bg);border-bottom:1px solid var(--line)}
 .topnav .wrap{display:flex;align-items:center;gap:6px;padding-top:8px;padding-bottom:8px}
 .brand{font-family:var(--serif);font-weight:900;font-size:19px;letter-spacing:.14em;margin-right:auto;
   display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-height:40px}
@@ -146,8 +142,8 @@ button.toc-row:hover{background:var(--surface-2)}
 .pager select{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:9px 10px}
 
 /* reader */
-.reader-bar{position:sticky;top:57px;z-index:40;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-  background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);
+.reader-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  background:var(--surface);
   border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:18px}
 .reader-bar .rb-title{font-family:var(--serif);font-weight:700;font-size:14.5px;margin-right:auto;min-width:0}
 .reader-bar .rb-pct{color:var(--cinnabar);font-weight:700;font-size:14px;white-space:nowrap}
@@ -166,7 +162,7 @@ button.toc-row:hover{background:var(--surface-2)}
 .scene{font-size:21px;font-weight:900;margin:44px 0 18px;display:flex;align-items:baseline;gap:14px}
 .scene i{font-style:normal;font-size:13px;letter-spacing:.3em;color:var(--cinnabar);font-weight:700;flex:none}
 .scene::after{content:"";flex:1;border-top:1px solid var(--line);transform:translateY(-4px)}
-.prose{font-family:var(--serif);font-size:var(--reader-size);line-height:2.05;text-indent:2em;margin:0 0 1.05em;text-align:justify}
+.prose{font-family:var(--sans);font-size:var(--reader-size);line-height:2.05;text-indent:2em;margin:0 0 1.05em;text-align:justify}
 .prose.first{text-indent:0}
 .prose.first::first-letter{font-size:3.1em;font-weight:900;line-height:1;float:left;
   padding:6px 12px 0 0;color:var(--pine)}
@@ -231,7 +227,6 @@ footer .fine{margin-top:20px;font-size:12.5px;color:#7e948a}
   .hero-cover{max-width:420px;margin:0 auto;width:100%}
   .timeline .wrap{grid-template-columns:1fr 1fr}
   .tl-item{border-right:0;margin-right:0;padding-right:14px}
-  .reader-bar{top:57px}
   .reader-bar .rb-title{display:none}
   .ch-nav{grid-template-columns:1fr}
   .ch-nav button.next{text-align:left}
@@ -247,8 +242,6 @@ footer .fine{margin-top:20px;font-size:12.5px;color:#7e948a}
 </style>
 </head>
 <body>
-<div id="progress-line" aria-hidden="true"></div>
-
 <header class="topnav">
   <div class="wrap">
     <a class="brand" href="#top"><span class="seal" aria-hidden="true">史</span>解讀歷史</a>
@@ -729,7 +722,6 @@ function updateProgressUI(ratio){
   var pct=Math.round(ratio*100);
   $("#rb-pct").textContent = pct<=0 ? "尚未開始" : ("本章 "+pct+"%");
   $("#stat-progress").textContent = pct+"%";
-  $("#progress-line").style.width = (pct)+"%";
 }
 var saveTimer=null;
 function onScroll(){
