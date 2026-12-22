@@ -16,12 +16,16 @@
   --pine:#14453d; --pine-deep:#0d2f2a; --cinnabar:#b3402a; --brass:#a97c3f;
   --bg:#eceee9; --surface:#fbfaf6; --surface-2:#f1efe7; --ink:#1d2a27; --ink-2:#51615c;
   --line:#d5d8cf; --chip:#e3e7de; --hl:#f3e2c7; --reader-size:18.5px;
+  --book-bg:var(--surface); --book-ink:var(--ink); --book-ink2:var(--ink-2);
+  --book-line:var(--line); --book-hl:var(--hl); --book-note:var(--surface-2);
+  --book-accent:var(--pine); --book-red:var(--cinnabar); --book-brass:var(--brass);
   --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
   --sans:"Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC",sans-serif;
 }
 @media (prefers-color-scheme:dark){
   :root{ --bg:#0f1715; --surface:#18211e; --surface-2:#1e2a26; --ink:#e9e5d8; --ink-2:#a9b5ae;
-    --line:#2c3a35; --chip:#24332e; --hl:#4a3a22; --pine:#2e7d6e; --cinnabar:#d96a4e; --brass:#c49a5c; }
+    --line:#2c3a35; --chip:#24332e; --hl:#4a3a22; --pine:#2e7d6e; --cinnabar:#d96a4e; --brass:#c49a5c;
+    --book-accent:#7fc4b4; }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -151,32 +155,53 @@ button.toc-row:hover{background:var(--surface-2)}
   padding:8px 13px;font-size:14px;font-weight:600;min-height:40px}
 .reader-bar button:hover{border-color:var(--pine)}
 .reader-bar button.solid{background:var(--pine);border-color:var(--pine);color:#fff}
-.book{background:var(--surface);border:1px solid var(--line);border-radius:6px;
-  padding:clamp(30px,6vw,64px) clamp(22px,7vw,76px);box-shadow:0 18px 44px rgba(20,40,35,.10)}
-.book .kicker{font-size:13px;letter-spacing:.34em;color:var(--cinnabar);font-weight:700;text-align:center}
+.bg-row{flex-basis:100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  border-top:1px solid var(--line);padding-top:8px}
+.bg-label{font-size:14px;font-weight:600;color:var(--ink-2)}
+.bg-swatches{display:flex;gap:6px;flex-wrap:wrap}
+.reader-bar button.swatch{width:40px;height:40px;border-radius:50%;padding:0;flex:none;
+  border:2px solid var(--line)}
+.reader-bar button.swatch:hover{border-color:var(--ink-2)}
+.reader-bar button.swatch[aria-pressed="true"]{border-color:var(--cinnabar);
+  box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--cinnabar)}
+.bg-custom{display:inline-flex;align-items:center;gap:7px;min-height:40px;cursor:pointer;
+  border:1px solid var(--line);background:var(--surface);border-radius:999px;
+  padding:4px 14px 4px 7px;font-size:14px;font-weight:600}
+.bg-custom:hover{border-color:var(--pine)}
+.bg-custom.active{border-color:var(--cinnabar);
+  box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--cinnabar)}
+.bg-custom input[type="color"]{width:28px;height:28px;min-height:0;flex:none;border:0;padding:0;background:none;cursor:pointer}
+.bg-custom input[type="color"]::-webkit-color-swatch-wrapper{padding:0}
+.bg-custom input[type="color"]::-webkit-color-swatch{border:1px solid var(--line);border-radius:50%}
+.bg-custom input[type="color"]::-moz-color-swatch{border:1px solid var(--line);border-radius:50%}
+.bg-name{font-size:13.5px;color:var(--ink-2);margin-left:auto}
+.book{background:var(--book-bg);color:var(--book-ink);border:1px solid var(--book-line);border-radius:6px;
+  padding:clamp(30px,6vw,64px) clamp(22px,7vw,76px);box-shadow:0 18px 44px rgba(20,40,35,.10);
+  transition:background-color .25s,color .25s,border-color .25s}
+.book .kicker{font-size:13px;letter-spacing:.34em;color:var(--book-red);font-weight:700;text-align:center}
 .book .ch-title{font-size:clamp(27px,5.4vw,40px);font-weight:900;text-align:center;margin:14px 0 10px}
-.book .ch-sub{text-align:center;color:var(--ink-2);font-size:14.5px;letter-spacing:.14em}
-.ornament{text-align:center;color:var(--brass);letter-spacing:.6em;margin:26px 0;font-size:13px}
+.book .ch-sub{text-align:center;color:var(--book-ink2);font-size:14.5px;letter-spacing:.14em}
+.ornament{text-align:center;color:var(--book-brass);letter-spacing:.6em;margin:26px 0;font-size:13px}
 .epigraph{font-family:var(--serif);font-size:19px;line-height:1.9;text-align:center;max-width:26em;margin:0 auto 8px}
-.epigraph small{display:block;font-size:13.5px;color:var(--ink-2);margin-top:8px;letter-spacing:.1em}
+.epigraph small{display:block;font-size:13.5px;color:var(--book-ink2);margin-top:8px;letter-spacing:.1em}
 .scene{font-size:21px;font-weight:900;margin:44px 0 18px;display:flex;align-items:baseline;gap:14px}
-.scene i{font-style:normal;font-size:13px;letter-spacing:.3em;color:var(--cinnabar);font-weight:700;flex:none}
-.scene::after{content:"";flex:1;border-top:1px solid var(--line);transform:translateY(-4px)}
+.scene i{font-style:normal;font-size:13px;letter-spacing:.3em;color:var(--book-red);font-weight:700;flex:none}
+.scene::after{content:"";flex:1;border-top:1px solid var(--book-line);transform:translateY(-4px)}
 .prose{font-family:var(--sans);font-size:var(--reader-size);line-height:2.05;text-indent:2em;margin:0 0 1.05em;text-align:justify}
 .prose.first{text-indent:0}
 .prose.first::first-letter{font-size:3.1em;font-weight:900;line-height:1;float:left;
-  padding:6px 12px 0 0;color:var(--pine)}
-@media (prefers-color-scheme:dark){ .prose.first::first-letter{color:#7fc4b4} }
+  padding:6px 12px 0 0;color:var(--book-accent)}
 .prose.no-indent{text-indent:0}
-.prose.dialogue{text-indent:0;padding-left:1em;border-left:3px solid var(--hl)}
-.prose .hl{background:linear-gradient(transparent 62%,var(--hl) 62%);font-weight:700;padding:0 2px}
-.scene-break{text-align:center;color:var(--brass);letter-spacing:.6em;margin:34px 0;font-size:12px}
+.prose.dialogue{text-indent:0;padding-left:1em;border-left:3px solid var(--book-hl)}
+.prose .hl{background:linear-gradient(transparent 62%,var(--book-hl) 62%);font-weight:700;padding:0 2px}
+.scene-break{text-align:center;color:var(--book-brass);letter-spacing:.6em;margin:34px 0;font-size:12px}
 .ch-end{text-align:center;font-family:var(--serif);margin-top:8px}
 .ch-end b{font-size:19px;letter-spacing:.3em;display:block;margin-bottom:10px}
-.ch-end span{color:var(--ink-2);font-size:15px;line-height:1.9;display:block}
-.end-note{margin-top:36px;background:var(--surface-2);border-radius:10px;padding:18px 20px;
-  font-size:13.5px;line-height:1.85;color:var(--ink-2)}
-.end-note b{color:var(--ink)}
+.ch-end span{color:var(--book-ink2);font-size:15px;line-height:1.9;display:block}
+.end-note{margin-top:36px;background:var(--book-note);border-radius:10px;padding:18px 20px;
+  font-size:13.5px;line-height:1.85;color:var(--book-ink2)}
+.end-note b{color:var(--book-ink)}
+.end-note a{color:var(--book-accent)}
 .end-note a{word-break:break-all}
 
 /* prev/next */
@@ -334,7 +359,7 @@ footer .fine{margin-top:20px;font-size:12.5px;color:#7e948a}
   <div class="sec-head">
     <div class="no">閱讀 · 卷一 僕人的誕生</div>
     <h2 id="reader-h">翻開書頁</h2>
-    <p>進度與書籤保存在這台裝置的瀏覽器裡，下次打開可以接著讀；字級可依喜好調整。</p>
+    <p>進度與書籤保存在這台裝置的瀏覽器裡，下次打開可以接著讀；字級與閱讀背景顏色都可依喜好調整。</p>
   </div>
 
   <div class="reader-bar" role="toolbar" aria-label="閱讀工具列">
@@ -344,6 +369,15 @@ footer .fine{margin-top:20px;font-size:12.5px;color:#7e948a}
     <button type="button" id="font-up" aria-label="放大字級">字級 ＋</button>
     <button type="button" id="bookmark-save">加書籤</button>
     <button type="button" class="solid" id="bookmark-go">回到書籤</button>
+    <div class="bg-row" role="group" aria-label="閱讀背景顏色">
+      <span class="bg-label" id="bg-label">背景</span>
+      <div class="bg-swatches" id="bg-swatches" role="group" aria-labelledby="bg-label"></div>
+      <label class="bg-custom" id="bg-custom-wrap" title="自訂閱讀背景顏色">
+        <input type="color" id="bg-custom" value="#fbfaf6" aria-label="自訂閱讀背景顏色">
+        <span>自訂</span>
+      </label>
+      <span class="bg-name" id="bg-name" aria-live="polite">跟隨系統</span>
+    </div>
   </div>
 
   <article class="book" id="book" aria-label="章節內文"></article>
@@ -488,7 +522,7 @@ footer .fine{margin-top:20px;font-size:12.5px;color:#7e948a}
   </div>
   <div class="capacity">
     <h3>目錄容量：為 5,000 章而建</h3>
-    <p>目錄採分頁渲染——不論全書寫到第幾章，每次只畫出當前一頁的章節；搜尋即時篩選章名、人物與關鍵字，可依卷別與已刊／待刊過濾，也能直接跳頁。閱讀進度、書籤與字級偏好保存在你的裝置上，隨時回來續讀。</p>
+    <p>目錄採分頁渲染——不論全書寫到第幾章，每次只畫出當前一頁的章節；搜尋即時篩選章名、人物與關鍵字，可依卷別與已刊／待刊過濾，也能直接跳頁。閱讀進度、書籤、字級與背景偏好保存在你的裝置上，隨時回來續讀。</p>
     <div class="cap-bar" aria-hidden="true"><i id="cap-fill" style="width:0.5%"></i></div>
     <div class="cap-label" id="cap-label">已刊 1 章 / 全書規劃 5,000 章 · 連載進行中</div>
   </div>
@@ -752,6 +786,88 @@ function applyFont(){
   store.set("fontIdx",fontIdx);
 }
 
+/* ---------- reader background themes ---------- */
+var THEMES=[
+  {id:"auto", name:"跟隨系統"},
+  {id:"paper",name:"紙白",  bg:"#fbfaf6",ink:"#1d2a27",ink2:"#51615c",line:"#d5d8cf",
+   hl:"#f3e2c7",note:"#f1efe7",accent:"#14453d",red:"#b3402a",brass:"#a97c3f"},
+  {id:"cream",name:"米黃",  bg:"#f5ecd7",ink:"#3a3125",ink2:"#6f6250",line:"#ddd0b4",
+   hl:"#ecd9ae",note:"#efe3c8",accent:"#7a5a21",red:"#a83e28",brass:"#9a7434"},
+  {id:"green",name:"護眼綠",bg:"#e0ead9",ink:"#243528",ink2:"#52655a",line:"#c3d2ba",
+   hl:"#f0dfae",note:"#d3e0ca",accent:"#2c5f46",red:"#a83e28",brass:"#8a6d33"},
+  {id:"mist", name:"霧藍",  bg:"#dde6ec",ink:"#22303c",ink2:"#54687a",line:"#bccdd8",
+   hl:"#f3e2c7",note:"#cfdde7",accent:"#2c5a74",red:"#a83e28",brass:"#8a6d33"},
+  {id:"night",name:"夜讀",  bg:"#1e2825",ink:"#e9e5d8",ink2:"#a9b5ae",line:"#35423d",
+   hl:"#4a3a22",note:"#26322e",accent:"#7fc4b4",red:"#e08a70",brass:"#c49a5c"},
+  {id:"black",name:"墨黑",  bg:"#101212",ink:"#dcd8cc",ink2:"#a3a89f",line:"#2e3331",
+   hl:"#453620",note:"#1a1d1c",accent:"#7fc4b4",red:"#e08a70",brass:"#c49a5c"}
+];
+var BOOK_VARS={bg:"--book-bg",ink:"--book-ink",ink2:"--book-ink2",line:"--book-line",
+  hl:"--book-hl",note:"--book-note",accent:"--book-accent",red:"--book-red",brass:"--book-brass"};
+function hexRgb(hex){
+  var m=/^#([0-9a-f]{6})$/i.exec(hex||"");
+  if(!m) return null;
+  var n=parseInt(m[1],16);
+  return [n>>16&255,n>>8&255,n&255];
+}
+function mixHex(a,b,t){
+  var ca=hexRgb(a),cb=hexRgb(b);
+  var out=ca.map(function(v,i){
+    var c=Math.round(v+(cb[i]-v)*t).toString(16);
+    return c.length<2?"0"+c:c;
+  });
+  return "#"+out.join("");
+}
+function themeFromBg(bg){
+  var c=hexRgb(bg);
+  var lum=(0.2126*c[0]+0.7152*c[1]+0.0722*c[2])/255;
+  var dark=lum<0.42;
+  var ink=dark?"#ece7da":"#202825";
+  return {id:"custom",name:"自訂顏色",bg:bg,ink:ink,
+    ink2:mixHex(ink,bg,0.38),line:mixHex(bg,ink,0.20),
+    hl:mixHex(bg,"#d9a441",dark?0.38:0.48),note:mixHex(bg,ink,0.07),
+    accent:dark?"#7fc4b4":"#14453d",red:dark?"#e08a70":"#b3402a",
+    brass:dark?"#c49a5c":"#a97c3f"};
+}
+function applyTheme(theme,save){
+  var book=$("#book");
+  Object.keys(BOOK_VARS).forEach(function(k){
+    if(theme.id==="auto") book.style.removeProperty(BOOK_VARS[k]);
+    else book.style.setProperty(BOOK_VARS[k],theme[k]);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".swatch"),function(el){
+    el.setAttribute("aria-pressed",el.getAttribute("data-theme")===theme.id?"true":"false");
+  });
+  $("#bg-custom-wrap").classList.toggle("active",theme.id==="custom");
+  $("#bg-name").textContent=theme.name;
+  if(theme.bg) $("#bg-custom").value=theme.bg;
+  if(save) store.set("readerTheme",{id:theme.id,bg:theme.bg||null});
+}
+function renderSwatches(){
+  $("#bg-swatches").innerHTML=THEMES.map(function(t){
+    var bg=t.id==="auto"
+      ? "background:linear-gradient(135deg,#fbfaf6 50%,#18211e 50%)"
+      : "background:"+t.bg;
+    return '<button type="button" class="swatch" data-theme="'+t.id+'" style="'+bg+'" '+
+      'aria-pressed="false" aria-label="閱讀背景：'+t.name+'" title="'+t.name+'"></button>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".swatch"),function(el){
+    el.addEventListener("click",function(){
+      var id=el.getAttribute("data-theme");
+      var theme=THEMES.filter(function(t){return t.id===id;})[0];
+      applyTheme(theme,true);
+    });
+  });
+}
+function restoreTheme(){
+  var saved=store.get("readerTheme");
+  if(saved && saved.id==="custom" && hexRgb(saved.bg)){
+    applyTheme(themeFromBg(saved.bg),false); return;
+  }
+  var theme=saved && THEMES.filter(function(t){return t.id===saved.id;})[0];
+  applyTheme(theme||THEMES[0],false);
+}
+
 /* ---------- wire up ---------- */
 function init(){
   var published=CHAPTERS.filter(function(c){return c.status==="published";}).length;
@@ -763,6 +879,8 @@ function init(){
   var savedFont=store.get("fontIdx");
   if(typeof savedFont==="number" && FONT_STEPS[savedFont]) fontIdx=savedFont;
   applyFont();
+  renderSwatches();
+  restoreTheme();
 
   renderVolumes(); renderToc();
   openChapter(1,{scroll:false});
@@ -807,6 +925,9 @@ function init(){
   $("#font-up").addEventListener("click",function(){
     if(fontIdx<FONT_STEPS.length-1){ fontIdx++; applyFont(); toast("字級 "+FONT_STEPS[fontIdx]+"px"); }
     else toast("已是最大字級");
+  });
+  $("#bg-custom").addEventListener("input",function(e){
+    if(hexRgb(e.target.value)) applyTheme(themeFromBg(e.target.value),true);
   });
   $("#bookmark-save").addEventListener("click",function(){
     var ratio=currentRatio();
