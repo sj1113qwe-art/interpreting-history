@@ -131,11 +131,16 @@ button.toc-row:hover{background:var(--surface-2)}
 @media (prefers-color-scheme:dark){ .toc-num{color:#7fc4b4} }
 .toc-main{flex:1;min-width:0}
 .toc-main b{font-family:var(--serif);font-size:17px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.45}
-.toc-tags{display:inline-flex;gap:5px;flex-wrap:wrap}
-.subj-tag{display:inline-flex;align-items:center;color:#fff;font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.1em;padding:2px 9px;border-radius:999px;line-height:1.7;white-space:nowrap}
-.ch-nav .toc-tags{display:flex;margin-top:8px}
+.toc-tags{display:inline-flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:6px;flex:none;max-width:100%}
+.subj-tag{display:inline-flex;align-items:center;justify-content:center;flex:none;color:#fffdf5;font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:.05em;padding:4px 12px;border-radius:999px;line-height:1.5;white-space:nowrap;opacity:1}
+.toc-main .toc-tags-row{display:flex;flex-direction:row;flex-wrap:nowrap;margin:6px 0 3px}
+.ch-nav .toc-tags{display:flex;flex-direction:row;flex-wrap:nowrap;margin-top:8px}
 .ch-nav button.next .toc-tags{justify-content:flex-end}
-.toc-main span{font-size:13px;color:var(--ink-2);display:block;margin-top:1px}
+.toc-main>span:not(.toc-tags){font-size:13px;color:var(--ink-2);display:block;margin-top:1px}
+/* subject tags: one horizontal row, light text on dark pill — specificity must
+   beat generic span rules (e.g. .toc-main span) in toc, reader, and prev/next */
+.toc-main .toc-tags,.ch-nav .toc-tags,.book .ch-tags .toc-tags{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:6px}
+.toc-main .subj-tag,.ch-nav .subj-tag,.book .ch-tags .subj-tag{display:inline-flex;align-items:center;justify-content:center;flex:none;color:#fffdf5;font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:.05em;padding:4px 12px;border-radius:999px;line-height:1.5;white-space:nowrap;opacity:1}
 .toc-badge{flex:none;font-size:12px;font-weight:700;letter-spacing:.12em;padding:4px 10px;border-radius:999px}
 .badge-done{background:var(--pine);color:#fff}
 .badge-plan{background:var(--chip);color:var(--ink-2)}
@@ -270,8 +275,17 @@ footer .fine{margin-top:20px;font-size:12.5px;color:#7e948a}
   .toc-num{min-width:1.7em;font-size:17px}
 }
 
+@media (max-width:560px){
+  .subj-tag{font-size:13px;padding:4px 10px}
+  .toc-row{position:relative;align-items:flex-start}
+  .toc-badge{position:absolute;top:14px;right:14px}
+  .toc-main b{padding-right:52px}
+  .toc-num{padding-top:2px}
+}
+
 /* subject tags in reader */
-.book .ch-tags{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px}
+.book .ch-tags{display:flex;flex-direction:row;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.book .ch-tags .subj-tag{font-size:14.5px;padding:5px 14px}
 .book .ch-vol{font-size:12.5px;letter-spacing:.24em;color:var(--book-red);font-weight:700;margin-left:8px}
 .chapter-figure{margin:30px 0 8px}
 .chapter-figure img{width:100%;height:auto;display:block;border-radius:6px}
@@ -304,6 +318,7 @@ footer .fine{margin-top:20px;font-size:12.5px;color:#7e948a}
 .same-world .sw-close{font-family:var(--serif);font-size:16px;line-height:1.9;margin:14px 0 0;color:var(--book-ink)}
 .scene-list{font-family:var(--sans);font-size:var(--reader-size);line-height:2.05;margin:0 0 1.05em}
 @media (max-width:820px){ .timeline button.tl-item{border-right:0} .ch-nav button.next .toc-tags{justify-content:flex-start} }
+@media (max-width:560px){ .toc-main .subj-tag,.ch-nav .subj-tag{font-size:13px;padding:4px 9px} .book .ch-tags .subj-tag{font-size:13.5px;padding:4px 10px;color:#fffdf5} .book .ch-vol{margin-left:0} }
 </style>
 </head>
 <body>
@@ -952,8 +967,8 @@ function renderToc(){
       return '<button type="button" class="toc-row" data-book="'+ch.book+'" data-ch="'+ch.id+'" '+
         'aria-label="'+chLabel(ch)+" "+esc(ch.title)+"，涵蓋"+ch.tags.join("、")+'">'+
         '<span class="toc-num">'+ch.seq+'</span>'+
-        '<span class="toc-main"><b>'+chLabel(ch)+"　"+esc(ch.title)+
-        ' <span class="toc-tags">'+tagsHtml(ch)+'</span></b>'+
+        '<span class="toc-main"><b>'+chLabel(ch)+"　"+esc(ch.title)+'</b>'+
+        '<span class="toc-tags toc-tags-row">'+tagsHtml(ch)+'</span>'+
         '<span>'+esc(ch.subtitle)+' · 約 '+ch.minutes+' 分鐘'+(ch.audio?" · 有聲版":" · 有聲製作中")+'</span></span>'+
         '<span class="toc-badge badge-done">已刊</span></button>';
     }).join("");
@@ -985,7 +1000,7 @@ function openChapter(book,id,opts){
   if(kick){
     var suffix=kick.textContent.split("·").slice(1).join("·").trim();
     kick.className="ch-tags";
-    kick.innerHTML=tagsHtml(ch)+
+    kick.innerHTML='<span class="toc-tags">'+tagsHtml(ch)+'</span>'+
       (suffix?'<span class="ch-vol">'+esc(suffix)+'</span>':"");
   }
   var ttl=bookEl.querySelector(".ch-title");
